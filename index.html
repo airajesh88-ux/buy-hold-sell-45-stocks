@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Buy, hold or sell: 45 stocks</title>
-<meta name="claude:search" content="An equity research site with a buy, hold or sell call for each of 45 stocks: the 15 largest US companies, the 15 largest on the TSX and India's 15 largest defence stocks. A landing page summarises the calls, each stock has its own page with a scored breakdown of valuation, growth, quality, technical trend and analyst sentiment, a daily score history chart and table, and a refresh button that rechecks the figures. Looks like a broker research note or stock screener scorecard with a score tracker.">
+<meta name="claude:search" content="An equity research site with a buy, hold or sell call for each of 45 stocks: the 15 largest US companies, 15 fast-growing US companies and India's 15 largest defence stocks. A landing page summarises the calls, each stock has its own page with a scored breakdown of valuation, growth, quality, technical trend and analyst sentiment, a daily score history chart and table, and a refresh button that rechecks the figures. Looks like a broker research note or stock screener scorecard with a score tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -132,12 +132,12 @@ ul.pts{margin:0;padding-left:18px}ul.pts li{margin-bottom:7px}
 </head>
 <body>
 <header class="top"><div class="wrap"><b>Buy, hold or sell · 45 stocks</b>
-<nav><a href="#">Summary</a><a href="#us">United States</a><a href="#canada">Canada</a><a href="#india">India defence</a><a href="#history">History</a><a href="#method">Method</a></nav><button class="btn" id="rfall" hidden>Refresh all</button></div></header>
+<nav><a href="#">Summary</a><a href="#us">United States</a><a href="#growth">US high growth</a><a href="#india">India defence</a><a href="#history">History</a><a href="#method">Method</a></nav><button class="btn" id="rfall" hidden>Refresh all</button></div></header>
 <div id="rfp" hidden><div class="wrap"><span id="rft" aria-live="polite"></span><span class="pb"><b id="rfb"></b></span><button class="btn ghost" id="rfstop">Stop</button></div></div>
 <main id="main"><div class="wrap hero"><h1>Loading the research…</h1></div></main>
 <footer><div class="wrap">
 <p><b>Research views, not personal financial advice.</b> These calls come from a fixed scoring method applied to public data, and they don't know your goals, taxes, holdings or risk tolerance. Prices move, and some figures here are days or weeks old; each stock page shows the date and source of every figure. Check the latest numbers before acting.</p>
-<p>The stock list matches the <a href="https://claude.ai/artifact/JMvmJZKFNCZEmyzLQAmbz1">US, Canada and India defence prices and news page</a>, which keeps live prices and headlines.</p>
+<p>The US top 15 and India defence lists match the <a href="https://claude.ai/artifact/JMvmJZKFNCZEmyzLQAmbz1">prices and news page</a>, which keeps live prices and headlines. The high-growth list was chosen on Dec 23, 2026; the Method page explains how.</p>
 </div></footer>
 <script src="scoring.js"></script>
 <script>
@@ -146,7 +146,7 @@ const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:null;
 const SYM={USD:'$',CAD:'C$',INR:'₹'};
-const MKT={US:{id:'us',name:'United States',long:'15 largest US companies by market cap'},TSX:{id:'canada',name:'Canada (TSX)',long:'15 largest companies on the Toronto Stock Exchange'},NSE:{id:'india',name:'India defence',long:"India's 15 largest listed defence and aerospace companies (NSE)"}};
+const MKT={US:{id:'us',name:'United States',long:'15 largest US companies by market cap'},GROWTH:{id:'growth',name:'US high growth',long:'15 fast-growing US companies outside the top 15: the largest US-based, US-listed companies with revenue up at least 25% over the last year and expected to grow at least 20% next year'},NSE:{id:'india',name:'India defence',long:"India's 15 largest listed defence and aerospace companies (NSE)"}};
 const slug=t=>'s-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const num=(v,d=1)=>v==null||!isFinite(v)?null:Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
 const money=(v,cur)=>v==null?null:(SYM[cur]||'')+Number(v).toLocaleString(cur==='INR'?'en-IN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -159,9 +159,9 @@ const HL={
   `NVIDIA and Alphabet are Buys on fundamentals but trade below both their 50- and 200-day averages, so the trend is still against them.`,
   `Tesla is a Sell (forward P/E about 185, flat revenue, earnings down). Anthropic is a Sell on price: about 60x sales, above the average analyst target, RSI 78, and more locked-up shares can be sold from Jan 5, 2027.`,
   `Apple, Berkshire and Walmart are Holds: good businesses priced for little upside (Apple's average target is about 4% above the price).`],
- TSX:[`All five big banks are Holds. They look cheap (12x to 15x forward earnings) but all trade below their 50- and 200-day averages after mixed fiscal Q4 results. CIBC scores best (61.9, just under the Buy line) after a beat and a 19% dividend raise.`,
-  `Buys: Brookfield Asset Management, Suncor, Agnico Eagle, Brookfield Corp, Canadian Natural and Shopify. Suncor and Canadian Natural are cheap (about 9x to 10x earnings) with large buybacks, but depend on oil prices.`,
-  `Enbridge is the weakest Canadian score (46.8, Hold): high debt, low returns on capital, and earnings growth of about 4% to 6% a year, offset by a yield near 5.8%.`],
+ GROWTH:[`Memory and chip-equipment makers score highest: Sandisk, Western Digital and Lam Research trade at about 3x to 19x forward earnings with average analyst targets 56% to 173% above the price. All three are below both their 50- and 200-day averages, and Sandisk's and Western Digital's earnings are at a memory-cycle peak (Sandisk is about 70% below its 52-week high).`,
+  `Arista, Palantir and AppLovin are the Buys trading above both averages. Palantir costs about 89x forward earnings, so its score rests on growth (revenue up 87%) and quality. AppLovin is already above its average analyst target, with RSI near 73.`,
+  `Holds: Carvana, Snowflake, CrowdStrike and Cloudflare. All are growing fast, but CrowdStrike and Cloudflare trade at about 165x and 205x forward earnings and close to their average targets, and Snowflake, CrowdStrike and Cloudflare still report operating losses. DoorDash only just clears the Buy line (62.2).`],
  NSE:[`Valuations are stretched across Indian defence: most trade at 40x to 125x trailing earnings, so valuation scores are low and Buys rest on growth and trend.`,
   `Buys: MTAR Technologies, Zen Technologies, Solar Industries, Astra Microwave, Bharat Electronics and BEML. BEML only just clears the line (62.1) and its price is already above the average analyst target.`,
   `Sells: Mazagon Dock (Q2 profit down 54%, below its 200-day average), Cochin Shipyard (Q2 profit down 50%, near a 52-week low) and Bharat Forge (profit down 7%, about 90x earnings). A signed P-75I submarine contract, about ₹70,000 crore, would change the Mazagon Dock case.`,
@@ -187,9 +187,9 @@ function home(){
   <div><h3>Sells</h3><p>${top.filter(s=>s.score.call==='Sell').map(s=>`${esc(s.name)} ${esc(num(s.score.total,0))}`).join(', ')}</p></div>
   <div><h3>Closest to changing</h3><p>${top.filter(s=>Math.abs(s.score.total-62)<1.5||Math.abs(s.score.total-45)<2.5).map(s=>`${esc(s.name)} ${esc(num(s.score.total,1))} (${esc(s.score.call)})`).join(', ')}</p></div>
  </div></div>
- <section class="wrap"><h2>Key highlights</h2><p class="sub">Written from the Dec 22 research. The counts, scores and table above and below update when the figures are rechecked.</p><div class="hl">${Object.keys(MKT).map(m=>{const L=top.filter(s=>s.market===m);return `<article><h3><a href="#${MKT[m].id}">${esc(MKT[m].name)}</a></h3><div class="picks">${chips(L)}</div><ul>${HL[m].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></article>`}).join('')}</div></section>
+ <section class="wrap"><h2>Key highlights</h2><p class="sub">Written from the Dec 22 research (Dec 23 for the high-growth names). The counts, scores and table above and below update when the figures are rechecked.</p><div class="hl">${Object.keys(MKT).map(m=>{const L=top.filter(s=>s.market===m);return `<article><h3><a href="#${MKT[m].id}">${esc(MKT[m].name)}</a></h3><div class="picks">${chips(L)}</div><ul>${HL[m].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></article>`}).join('')}</div></section>
  <section class="wrap" id="all"><div class="sh"><h2>All 45 calls</h2><p class="sub">Sorted by score. Tap a company for its full analysis. "To avg target" compares the price with the average analyst price target.</p></div>
- <div class="filters" role="group" aria-label="Filter">${[['mkt','all','All markets'],['mkt','US','US'],['mkt','TSX','Canada'],['mkt','NSE','India'],['call','all','All calls'],['call','Buy','Buy'],['call','Hold','Hold'],['call','Sell','Sell']].map(([k,v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${view[k]===v}">${l}</button>`).join('')}</div>
+ <div class="filters" role="group" aria-label="Filter">${[['mkt','all','All markets'],['mkt','US','US'],['mkt','GROWTH','High growth'],['mkt','NSE','India'],['call','all','All calls'],['call','Buy','Buy'],['call','Hold','Hold'],['call','Sell','Sell']].map(([k,v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${view[k]===v}">${l}</button>`).join('')}</div>
  <div id="tbl">${table(top.filter(f))}</div></section>`;
 }
 const f=s=>(view.mkt==='all'||s.market===view.mkt)&&(view.call==='all'||s.score.call===view.call);
@@ -223,7 +223,7 @@ function stock(s){
  </div><p class="sub">${esc(s.rev_growth_basis?'Revenue growth basis: '+s.rev_growth_basis+'.':'')}</p></section>
  <div class="grid2">
   <section class="box"><h2>Technicals</h2><div class="kv">${kv('Price used ('+tcur+')',money(p,tcur))}${kv('50-day average',money(s.ma50,tcur))}${kv('vs 50-day',rel(s.ma50))}${kv('200-day average',money(s.ma200,tcur))}${kv('vs 200-day',rel(s.ma200))}${kv('RSI (14-day)',num(s.rsi14,1))}${kv('1-year change',pct(s.chg_52w_pct))}</div>
-  <p class="sub">Technicals as of ${esc(s.tech_asof)}${s.tech_basis==='US listing USD'?'. Taken from the US listing in USD, because no current TSX figures were found; the trend is the same company on another exchange':''}.</p>${rng}</section>
+  <p class="sub">Technicals as of ${esc(s.tech_asof)}.</p>${rng}</section>
   <section class="box"><h2>Analysts</h2><div class="kv">${kv('Consensus',s.analyst_rating)}${kv('Average target',s.analyst_target==null?null:money(s.analyst_target,s.target_ccy||cur))}${kv('To target',pct(sc.upside))}${kv('Analysts',s.analyst_count)}</div>
   ${lq.summary?`<div class="q" style="margin-top:14px"><b>Latest results: ${esc(lq.period)}, reported ${esc(lq.reported)}</b>${esc(lq.summary)}${lqu?` <a href="${esc(lqu)}">Source</a>`:''}</div>`:''}</section>
  </div>
@@ -233,20 +233,20 @@ function stock(s){
 function method(){return `<div class="wrap hero method"><h1>How the calls are made</h1><p class="lede">Every stock goes through the same five scores, each 0 to 100, combined with fixed weights. The rules are set out below so you can see why two stocks got different calls.</p>
 <section><table><thead><tr><th>Part</th><th>Weight</th><th>What it measures</th></tr></thead><tbody>${PIL.map(p=>`<tr><td><b>${p[1]}</b></td><td>${p[2]}</td><td>${esc(p[3])}</td></tr>`).join('')}</tbody></table></section>
 <section><h2>Rules</h2><ol>
-<li><b>Valuation.</b> Forward P/E maps to a score: 8x scores 100, 12x 90, 20x 70, 35x 40, 60x 15, 100x 5. Where PEG exists (not for banks) it scores 0.5 as 100, 1 as 85, 2 as 55, 3 as 30, 5 as 10, and the two are averaged. With no earnings, price/sales is used, capped at 20 for loss-makers.</li>
+<li><b>Valuation.</b> Forward P/E maps to a score: 8x scores 100, 12x 90, 20x 70, 35x 40, 60x 15, 100x 5. Where PEG exists it scores 0.5 as 100, 1 as 85, 2 as 55, 3 as 30, 5 as 10, and the two are averaged. With no earnings, price/sales is used, capped at 20 for loss-makers.</li>
 <li><b>Growth.</b> The average of recent revenue growth, expected earnings growth (recent earnings growth if no forecast) and expected revenue growth, each mapped so 0% scores about 25 and 25% to 40% scores about 80 to 92.</li>
-<li><b>Quality.</b> Return on invested capital (return on equity for banks or where ROIC is missing) and operating margin (not for banks). Net cash adds 8; debt above 1.5x equity takes off 10; a net loss takes off 20.</li>
+<li><b>Quality.</b> Return on invested capital (return on equity where ROIC is missing) and operating margin. Net cash adds 8; debt above 1.5x equity takes off 10; a net loss takes off 20.</li>
 <li><b>Technical trend.</b> Starts at 50. Price above the 200-day average adds 15 (below takes 15 off), above the 50-day adds 10, the 50-day above the 200-day adds 10. RSI above 70 (overbought) takes off 10, below 30 takes off 5. A 1-year change above +20% adds 5; below −15% takes off 5.</li>
 <li><b>Sentiment.</b> Room to the average analyst target: −15% scores 10, 0% 35, 10% 55, 25% 80, 40% 95. Then a judged adjustment of −10 to +10 for the latest quarter and news (beat or miss, guidance, big contracts, lawsuits, share lock-up expiries), doubled. This is the only judgement call in the score, and each stock page shows it.</li>
 <li><b>Call.</b> Weighted total of 62 or more is a Buy, 45 to just under 62 a Hold, under 45 a Sell. Missing inputs count as neutral (50) and the page flags lower confidence.</li>
-<li><b>Refresh and history.</b> Refresh asks Claude, with web search, for the latest figures on each stock, then the same rules rescore it and the day\u2019s scores are saved. Growth, margins and returns only change when new results come out; prices, averages, targets and valuation ratios change daily. Each stock keeps a small fixed adjustment set on Dec 22, so a stock whose figures haven\u2019t changed keeps exactly its Dec 22 score. Reasons, risks and highlights are from the Dec 22 research and don\u2019t rewrite themselves.</li>
+<li><b>Refresh and history.</b> Refresh asks Claude, with web search, for the latest figures on each stock, then the same rules rescore it and the day\u2019s scores are saved. Growth, margins and returns only change when new results come out; prices, averages, targets and valuation ratios change daily. Each of the original stocks keeps a small fixed adjustment set on Dec 22, so a stock whose figures haven\u2019t changed keeps exactly its Dec 22 score. The high-growth names, added on Dec 23, have no adjustment. Reasons, risks and highlights are from the Dec 22 research and don\u2019t rewrite themselves.</li>
+<li><b>High-growth list.</b> Chosen on Dec 23, 2026 from 34 fast-growing US-listed companies screened on stockanalysis.com. To qualify a company had to be based in the US, sit outside the 15 largest, have revenue up at least 25% over the last 12 months, and have analysts expecting at least 20% revenue growth next fiscal year. The 15 largest by market value that passed were kept. Seagate passed but was left out because it is incorporated in Ireland; Datadog and Lumentum were next in line. The list is fixed; the daily research rechecks the figures but doesn't re-screen.</li>
 <li><b>Horizon.</b> The calls are a 12-month view. Quality and growth carry 40% of the weight, so the score leans toward businesses worth holding for longer than that.</li></ol></section>
 <section><h2>Data and its limits</h2><ol>
-<li>Most fundamentals come from stockanalysis.com. Indian prices, P/E and quarterly results come mainly from Screener.in, and Indian technicals from Trendlyne. Canadian prices come from TradingView TSX quotes, and Canadian technicals from TipRanks or SwingTradeBot. Latest results and news come from company releases and news sites, linked on each page.</li>
-<li>Several sources served saved copies of their pages, so dates differ. US figures are at the Dec 18, 2026 close. Canadian prices are Dec 22 quotes, but some Canadian ratios and analyst targets are from October or November. Some Indian ratios and estimates are from October to December; where a ratio was rescaled to the current price, the page says so.</li>
-<li>For eight Canadian stocks, technicals come from the US listing in USD because no current TSX figures were found.</li>
-<li>Forward estimates use each source's own fiscal year, which differs by company. Banks have no gross margin, EV/EBITDA or free cash flow figures that compare with other companies, so those parts are skipped for them.</li>
-<li>Scores are mechanical. They don't capture everything: for example Micron's very low P/E reflects peak-cycle earnings, and Anthropic's net loss is mostly a non-cash charge.</li></ol></section></div>`}
+<li>Most fundamentals come from stockanalysis.com. Indian prices, P/E and quarterly results come mainly from Screener.in, and Indian technicals from Trendlyne. High-growth technicals come from stockanalysis.com, TipRanks or MarketBeat, and analyst targets from stockanalysis.com or MarketScreener. Latest results and news come from company releases and news sites, linked on each page.</li>
+<li>Several sources served saved copies of their pages, so dates differ. US figures are at the Dec 18, 2026 close; high-growth prices are Dec 18 to Dec 22 closes, and some of their forecasts are from before their latest results. Some Indian ratios and estimates are from October to December; where a ratio was rescaled to the current price, the page says so.</li>
+<li>Forward estimates use each source's own fiscal year, which differs by company.</li>
+<li>Scores are mechanical. They don't capture everything: for example Micron's, Sandisk's and Western Digital's very low P/Es reflect peak-cycle earnings, and Anthropic's net loss is mostly a non-cash charge.</li></ol></section></div>`}
 /* ---------- refresh, history and charts ---------- */
 const key=t=>t.replace(/[^A-Za-z0-9_-]/g,'_');
 const today=()=>new Date().toLocaleDateString('en-CA');
@@ -268,8 +268,8 @@ function asofBlock(){
  let msg=`<div class="asof"><span>${lr?`Last refresh ${esc(fmtWhen(lr))}`:'Scores from the Dec 22 research'}</span><span>${days} ${days===1?'day':'days'} of score history${ld?`, latest ${esc(fmtDay(ld))}`:''}</span><a href="#history">See the history</a></div>`;
  if(live&&sample&&ld!==t)msg+=`<p class="note">Today's scores aren't recorded yet. <b>Refresh all</b> rechecks the 45 stocks and saves today's scores to the history.</p>`;
  const RA=D.reduce((m,x)=>x.research_asof&&x.research_asof>m?x.research_asof:m,'');
- if(!live&&RA)msg+=`<p class="note">Claude rechecks every figure for all 45 stocks once a day, including the Indian stocks, growth, margins, analyst targets and the news adjustment. Last research run ${esc(fmtDay(RA))}.${SRV&&SRV.updated?` US and Canadian prices, averages and RSI also update each evening around 6 PM ET from free market data; last update ${esc(fmtWhen(SRV.updated))}.`:''}</p>`;
- else if(!live&&SRV&&SRV.updated)msg+=`<p class="note">This copy updates itself each evening around 6 PM ET from free market data for the US and Canadian stocks: prices, moving averages and RSI, with valuation and room to the analyst target moving with the price. Growth, quality, analyst targets and the news adjustment stay as of the last full research. Indian stocks stay as of the last full research, since no free service carries them. Last update ${esc(fmtWhen(SRV.updated))}.</p>`;
+ if(!live&&RA)msg+=`<p class="note">Claude rechecks every figure for all 45 stocks once a day, including the Indian stocks, growth, margins, analyst targets and the news adjustment. Last research run ${esc(fmtDay(RA))}.${SRV&&SRV.updated?` US prices, averages and RSI also update each evening around 6 PM ET from free market data; last update ${esc(fmtWhen(SRV.updated))}.`:''}</p>`;
+ else if(!live&&SRV&&SRV.updated)msg+=`<p class="note">This copy updates itself each evening around 6 PM ET from free market data for the 30 US stocks: prices, moving averages and RSI, with valuation and room to the analyst target moving with the price. Growth, quality, analyst targets and the news adjustment stay as of the last full research. Indian stocks stay as of the last full research, since no free service carries them. Last update ${esc(fmtWhen(SRV.updated))}.</p>`;
  else if(!live)msg+=`<p class="note">This copy shows the saved history and can't recheck figures by itself. The scores update when a newer copy is published.</p>`;
  else if(!sample)msg+=`<p class="note">Refreshing asks Claude to look up the latest figures, and that isn't available in this view. The saved history still shows.</p>`;
  return msg}
@@ -333,7 +333,7 @@ function apply(t,doc){
  if(doc.fields&&doc.fields.rsources)s.sources=[...doc.fields.rsources.map(r=>({...r,asof:'refresh '+fmtWhen(doc.refreshed_at)})),...(b.sources||[])];
  s.score=Scoring.score(s,s.calib)}
 function promptFor(list){
- const prev=list.map(s=>{const o={ticker:s.ticker,name:s.name,exchange:s.market==='US'?'US (NYSE/Nasdaq)':s.market==='TSX'?'Toronto Stock Exchange':'NSE India',currency:s.currency};for(const k of Scoring.INPUTS)if(s[k]!=null)o[k]=s[k];return o});
+ const prev=list.map(s=>{const o={ticker:s.ticker,name:s.name,exchange:s.market==='NSE'?'NSE India':'US (NYSE/Nasdaq)',currency:s.currency};for(const k of Scoring.INPUTS)if(s[k]!=null)o[k]=s[k];return o});
  return `You are updating equity research data. Today is ${new Date().toDateString()}. Use web search to find the most recent figures for each stock below, then reply with JSON only.
 Field rules:
 - Percentages as plain numbers (12.5 means 12.5%). Ratios as plain numbers. Money in the stock's listing currency on its home exchange.

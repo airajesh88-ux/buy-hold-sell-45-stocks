@@ -1,11 +1,11 @@
 # Daily research run
 
-This repository is the public buy, hold or sell site for 45 stocks (15 largest US companies, 15 largest on the TSX, India's 15 largest defence stocks). Vercel deploys it from the `main` branch. A separate free price refresh (api/refresh.js) runs on Vercel each evening at 23:00 UTC; this run is the full research that refreshes everything else.
+This repository is the public buy, hold or sell site for 45 stocks (15 largest US companies, 15 fast-growing US companies marked `"market": "GROWTH"`, India's 15 largest defence stocks). The list is fixed: recheck these 45 and don't add or swap names. Vercel deploys it from the `main` branch. A separate free price refresh (api/refresh.js) runs on Vercel each evening at 23:00 UTC; this run is the full research that refreshes everything else.
 
 ## What to do
 
 1. Read `data.json`. It holds every stock's current figures. Use them as the previous values.
-2. With web search, find the latest figures for all 45 stocks. Work through them in groups of about 5. Prefer the company's own releases, the exchange, and well-known quote and data sites (for example stockanalysis.com for US, TMX Money or TradingView for TSX, NSE India, Screener.in or Trendlyne for India). Read the pages themselves, not search snippets.
+2. With web search, find the latest figures for all 45 stocks. Work through them in groups of about 5. Prefer the company's own releases, the exchange, and well-known quote and data sites (for example stockanalysis.com, MarketBeat or TipRanks for US, NSE India, Screener.in or Trendlyne for India). Read the pages themselves, not search snippets.
 3. Write `research/YYYY-MM-DD.json` (today's date in New York time) in this shape:
 
 ```json
@@ -23,7 +23,7 @@ This repository is the public buy, hold or sell site for 45 stocks (15 largest U
 ## Field rules
 
 - Use the ticker exactly as in `data.json`.
-- Percentages as plain numbers (12.5 means 12.5%). Ratios as plain numbers. Money in the stock's listing currency on its home exchange (USD, CAD or INR).
+- Percentages as plain numbers (12.5 means 12.5%). Ratios as plain numbers. Money in the stock's listing currency on its home exchange (USD or INR).
 - price: latest close; price_asof: its date, like "Dec 23, 2026 close".
 - tech_price, ma50, ma200: price and its 50- and 200-day simple moving averages, in the listing currency. rsi14: 14-day RSI. chg_52w_pct: 1-year price change. high_52w, low_52w.
 - analyst_target: average 12-month analyst price target in the listing currency; analyst_count; analyst_rating like "Buy".

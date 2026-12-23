@@ -2,7 +2,7 @@
    Five scores 0-100, weighted 25/20/20/20/15. Buy >= 62, Sell < 45.
    Works in the browser (window.Scoring) and in Node (require). */
 (function (root) {
-  const BANKS = ['RY', 'TD', 'BMO', 'BNS', 'CM'];
+  const BANKS = []; // bank rules (ROE, no PEG or margin) were for the Canadian banks, now removed
   const PE = [[8, 100], [12, 90], [20, 70], [35, 40], [60, 15], [100, 5]];
   const PEG = [[0.5, 100], [1, 85], [2, 55], [3, 30], [5, 10]];
   const PS = [[1, 80], [3, 60], [5, 45], [10, 30], [20, 15], [40, 8], [60, 5]];
