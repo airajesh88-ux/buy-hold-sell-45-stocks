@@ -1,0 +1,5 @@
+{
+  "name": "buy-hold-sell-45-stocks",
+  "private": true,
+  "dependencies": { "@vercel/blob": "2.9.0" }
+}

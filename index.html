@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buy, hold or sell: 45 stocks</title>
+<meta name="claude:search" content="An equity research site with a buy, hold or sell call for each of 45 stocks: the 15 largest US companies, the 15 largest on the TSX and India's 15 largest defence stocks. A landing page summarises the calls, each stock has its own page with a scored breakdown of valuation, growth, quality, technical trend and analyst sentiment, a daily score history chart and table, and a refresh button that rechecks the figures. Looks like a broker research note or stock screener scorecard with a score tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#e8ecef);--mut:light-dark(#56616b,#9aa6b1);--line:light-dark(#e3e7eb,#252d35);--panel:light-dark(#f4f6f8,#171d23);--yel:#ffd84a;--slate:light-dark(#3b4954,#b9c4cd);--buy:light-dark(#0b7a46,#6fdca3);--hold:light-dark(#8a6400,#f0c75a);--sell:light-dark(#c0392b,#ff8b7d);--buyb:light-dark(#e3f5ea,#123222);--holdb:light-dark(#fbf1d4,#33290e);--sellb:light-dark(#fde6e3,#3a1814)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap;padding-block:12px}
+header.top b{font-weight:800}
+header.top nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+header.top nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;color:var(--mut)}
+header.top nav a:hover,header.top nav a[aria-current]{color:var(--ink);background:var(--panel)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{padding:36px 0 28px}
+.hero h1{font-size:clamp(30px,5vw,50px);max-width:20ch}
+.lede{color:var(--mut);max-width:68ch;margin:14px 0 0;font-size:17px}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px;max-width:720px}
+.count{padding:16px 18px;border-radius:12px}
+.count b{display:block;font-size:clamp(36px,6vw,56px);line-height:1;font-weight:800}
+.count span{font-weight:600}
+.count.Buy{background:var(--buyb);color:var(--buy)}.count.Hold{background:var(--holdb);color:var(--hold)}.count.Sell{background:var(--sellb);color:var(--sell)}
+.dist{margin-top:22px;display:grid;gap:8px;max-width:720px}
+.dist div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5em;gap:10px;align-items:center;font-size:14px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--panel)}
+.bar i{display:block;height:100%}
+.bar .Buy{background:var(--buy)}.bar .Hold{background:var(--hold)}.bar .Sell{background:var(--sell)}
+.slab{background:var(--yel);color:#101418;padding:22px 0;margin-top:8px}
+.slab .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.slab h3{font-size:15px;margin-bottom:6px}
+.slab p{margin:0;font-size:15px}
+section{padding:30px 0 8px}
+section>h2,.sh h2{font-size:clamp(22px,3vw,30px)}
+.sub{color:var(--mut);font-size:14px;margin:6px 0 0;max-width:80ch}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:16px}
+.hl article{border-top:3px solid var(--ink);padding-top:12px}
+.hl h3{font-size:19px;margin-bottom:8px}
+.hl ul{margin:0;padding-left:18px}.hl li{margin-bottom:8px}
+.picks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:700;padding:4px 9px;border-radius:99px;text-decoration:none;white-space:nowrap}
+.chip.Buy,.call.Buy{background:var(--buyb);color:var(--buy)}.chip.Hold,.call.Hold{background:var(--holdb);color:var(--hold)}.chip.Sell,.call.Sell{background:var(--sellb);color:var(--sell)}
+.call{display:inline-block;font-weight:800;font-size:13px;padding:3px 10px;border-radius:99px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.filters button{font:600 14px Manrope,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px;border-bottom:2px solid var(--line);white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td a{font-weight:700;text-decoration:none}td a:hover{text-decoration:underline}
+td small{display:block;color:var(--mut);font-size:12px}
+.sc{display:inline-grid;grid-template-columns:3.2em 60px;gap:6px;align-items:center}
+.sc i{display:block;height:6px;border-radius:3px;background:var(--panel);position:relative;overflow:hidden}
+.sc i b{position:absolute;inset:0 auto 0 0;background:var(--slate)}
+.up{color:var(--buy)}.dn{color:var(--sell)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:22px 0 44px;color:var(--mut);font-size:14px}
+footer p{max-width:90ch}
+/* stock page */
+.crumb{padding-top:18px;font-size:14px}.crumb a{color:var(--mut)}
+.shead{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end;padding:14px 0 22px;border-bottom:1px solid var(--line)}
+.shead h1{font-size:clamp(28px,4.5vw,46px)}
+.shead .tk{color:var(--mut);font-weight:600;margin-top:6px}
+.verdict{border-radius:14px;padding:18px 20px}
+.verdict.Buy{background:var(--buyb);color:var(--buy)}.verdict.Hold{background:var(--holdb);color:var(--hold)}.verdict.Sell{background:var(--sellb);color:var(--sell)}
+.verdict b{display:block;font-size:clamp(34px,5vw,48px);line-height:1}
+.verdict span{font-weight:700}
+.pillars{display:grid;gap:10px;margin-top:20px}
+.pillars div{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:15px}
+.pillars .track{height:12px;border-radius:6px;background:var(--panel);overflow:hidden}
+.pillars .track b{display:block;height:100%;background:var(--slate)}
+.pillars em{font-style:normal;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.pillars small{grid-column:1/-1;color:var(--mut);margin-top:-6px;font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px;margin-top:8px}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kv div{background:var(--bg);padding:10px 12px}
+.kv span{display:block;font-size:12px;color:var(--mut)}
+.kv b{font-size:17px;font-variant-numeric:tabular-nums}
+.kv b.na{color:var(--mut);font-weight:500;font-size:14px}
+.box h2{font-size:20px;margin-bottom:12px}
+.range{margin-top:14px}
+.range .rt{position:relative;height:10px;border-radius:5px;background:var(--panel);margin:8px 0 4px}
+.range .rt i{position:absolute;top:-4px;width:4px;height:18px;border-radius:2px;background:var(--ink)}
+.range .rl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+ul.pts{margin:0;padding-left:18px}ul.pts li{margin-bottom:7px}
+.news{list-style:none;margin:0;padding:0}.news li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.news small{display:block;color:var(--mut);font-size:12px}
+.q{background:var(--panel);border-radius:10px;padding:14px 16px}
+.q b{display:block;margin-bottom:4px}
+.src{font-size:13px;color:var(--mut)}.src li{margin-bottom:4px;overflow-wrap:anywhere}
+.miss{font-size:14px;color:var(--mut)}
+.method ol{padding-left:20px}.method li{margin-bottom:10px;max-width:80ch}
+.method table{max-width:760px}
+@media(max-width:760px){.shead{grid-template-columns:1fr}.pillars div{grid-template-columns:7.5em minmax(0,1fr) 2.6em}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}.counts{gap:8px}.count{padding:12px}}
+
+:root{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b)}
+.btn{font:700 14px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+#rfp{background:var(--panel);border-bottom:1px solid var(--line)}
+#rfp .wrap{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding-block:10px;font-size:14px}
+#rfp .pb{flex:1 1 200px;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+#rfp .pb b{display:block;height:100%;background:var(--buy);width:0}
+.asof{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:18px;font-size:14px;color:var(--mut)}
+.asof a{font-weight:700;color:var(--ink)}
+.note{background:var(--holdb);color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:14px;max-width:760px}
+.chart{position:relative;margin-top:10px}
+.chart svg{display:block;width:100%;height:280px;overflow:visible}
+.chart text{font:12px Manrope,sans-serif;fill:var(--mut)}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;box-shadow:0 4px 14px #0002;min-width:150px;z-index:2}
+.tip div{display:flex;justify-content:space-between;gap:12px}.tip i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.legend button{font:600 13px Manrope,sans-serif;min-height:36px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.legend button[aria-pressed=false]{opacity:.45}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.hist td,.hist th{white-space:nowrap}
+.chg{font-size:13px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>Buy, hold or sell · 45 stocks</b>
+<nav><a href="#">Summary</a><a href="#us">United States</a><a href="#canada">Canada</a><a href="#india">India defence</a><a href="#history">History</a><a href="#method">Method</a></nav><button class="btn" id="rfall" hidden>Refresh all</button></div></header>
+<div id="rfp" hidden><div class="wrap"><span id="rft" aria-live="polite"></span><span class="pb"><b id="rfb"></b></span><button class="btn ghost" id="rfstop">Stop</button></div></div>
+<main id="main"><div class="wrap hero"><h1>Loading the research…</h1></div></main>
+<footer><div class="wrap">
+<p><b>Research views, not personal financial advice.</b> These calls come from a fixed scoring method applied to public data, and they don't know your goals, taxes, holdings or risk tolerance. Prices move, and some figures here are days or weeks old; each stock page shows the date and source of every figure. Check the latest numbers before acting.</p>
+<p>The stock list matches the <a href="https://claude.ai/artifact/JMvmJZKFNCZEmyzLQAmbz1">US, Canada and India defence prices and news page</a>, which keeps live prices and headlines.</p>
+</div></footer>
+<script src="scoring.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)?u:null;
+const SYM={USD:'$',CAD:'C$',INR:'₹'};
+const MKT={US:{id:'us',name:'United States',long:'15 largest US companies by market cap'},TSX:{id:'canada',name:'Canada (TSX)',long:'15 largest companies on the Toronto Stock Exchange'},NSE:{id:'india',name:'India defence',long:"India's 15 largest listed defence and aerospace companies (NSE)"}};
+const slug=t=>'s-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const num=(v,d=1)=>v==null||!isFinite(v)?null:Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=(v,cur)=>v==null?null:(SYM[cur]||'')+Number(v).toLocaleString(cur==='INR'?'en-IN':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=(v,d=1)=>v==null?null:(v>0?'+':'')+num(v,d)+'%';
+const pc=(v,d=1)=>v==null?null:num(v,d)+'%';
+const x=(v,d=1)=>v==null?null:num(v,d)+'x';
+const kv=(label,val)=>`<div><span>${esc(label)}</span>${val==null?'<b class="na">Not found</b>':`<b>${esc(val)}</b>`}</div>`;
+const HL={
+ US:[`AI chip makers score highest: Micron, Broadcom, AMD and NVIDIA combine fast earnings growth with forward P/Es from about 4x (Micron) to 34x (AMD). Micron's earnings are at a cyclical peak, and analysts see growth slowing to about 13% in fiscal 2028.`,
+  `NVIDIA and Alphabet are Buys on fundamentals but trade below both their 50- and 200-day averages, so the trend is still against them.`,
+  `Tesla is a Sell (forward P/E about 185, flat revenue, earnings down). Anthropic is a Sell on price: about 60x sales, above the average analyst target, RSI 78, and more locked-up shares can be sold from Jan 5, 2027.`,
+  `Apple, Berkshire and Walmart are Holds: good businesses priced for little upside (Apple's average target is about 4% above the price).`],
+ TSX:[`All five big banks are Holds. They look cheap (12x to 15x forward earnings) but all trade below their 50- and 200-day averages after mixed fiscal Q4 results. CIBC scores best (61.9, just under the Buy line) after a beat and a 19% dividend raise.`,
+  `Buys: Brookfield Asset Management, Suncor, Agnico Eagle, Brookfield Corp, Canadian Natural and Shopify. Suncor and Canadian Natural are cheap (about 9x to 10x earnings) with large buybacks, but depend on oil prices.`,
+  `Enbridge is the weakest Canadian score (46.8, Hold): high debt, low returns on capital, and earnings growth of about 4% to 6% a year, offset by a yield near 5.8%.`],
+ NSE:[`Valuations are stretched across Indian defence: most trade at 40x to 125x trailing earnings, so valuation scores are low and Buys rest on growth and trend.`,
+  `Buys: MTAR Technologies, Zen Technologies, Solar Industries, Astra Microwave, Bharat Electronics and BEML. BEML only just clears the line (62.1) and its price is already above the average analyst target.`,
+  `Sells: Mazagon Dock (Q2 profit down 54%, below its 200-day average), Cochin Shipyard (Q2 profit down 50%, near a 52-week low) and Bharat Forge (profit down 7%, about 90x earnings). A signed P-75I submarine contract, about ₹70,000 crore, would change the Mazagon Dock case.`,
+  `HAL is a Hold: a strong order book, but it trades at its average analyst target with RSI near 75.`]
+};
+let D=[],view={mkt:'all',call:'all'};
+function badge(c){return `<span class="call ${esc(c)}">${esc(c)}</span>`}
+function counts(list){const c={Buy:0,Hold:0,Sell:0};list.forEach(s=>c[s.score.call]++);return c}
+function distRow(label,list){const c=counts(list),n=list.length;return `<div><span>${esc(label)}</span><span class="bar">${['Buy','Hold','Sell'].map(k=>`<i class="${k}" style="width:${c[k]/n*100}%" title="${k}: ${c[k]}"></i>`).join('')}</span><span>${c.Buy} / ${c.Hold} / ${c.Sell}</span></div>`}
+function row(s){const sc=s.score;const up=sc.upside;
+ return `<tr><td><a href="#${slug(s.ticker)}">${esc(s.name)}</a><small>${esc(s.ticker)} · ${esc(MKT[s.market].name)}</small></td><td>${badge(sc.call)}</td><td class="n"><span class="sc"><span>${esc(num(sc.total,1))}</span><i><b style="width:${sc.total}%"></b></i></span></td><td class="n">${esc(money(s.price,s.currency)||'–')}</td><td class="n">${s.fwd_pe?esc(x(s.fwd_pe)):s.pe_ttm?esc(x(s.pe_ttm))+' <small>trailing</small>':'–'}</td><td class="n ${up==null?'':up>=0?'up':'dn'}">${up==null?'–':esc(pct(up))}</td></tr>`}
+function table(list){return `<div class="scroll"><table class="stack"><thead><tr><th>Company</th><th>Call</th><th class="n">Score</th><th class="n">Price</th><th class="n">Fwd P/E</th><th class="n">To avg target</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div>`}
+function home(){
+ const c=counts(D);
+ const top=D.slice().sort((a,b)=>b.score.total-a.score.total);
+ const chips=(list)=>list.map(s=>`<a class="chip ${esc(s.score.call)}" href="#${slug(s.ticker)}">${esc(s.ticker)} ${esc(num(s.score.total,0))}</a>`).join('');
+ return `<div class="wrap hero"><h1>${c.Buy} Buys, ${c.Hold} Holds and ${c.Sell} Sells across 45 stocks</h1>
+ <p class="lede">Each stock is scored out of 100 on valuation, growth, quality, technical trend and analyst sentiment, starting from data read on Dec 22–23, 2026 and updated each time the figures are rechecked. A score of 62 or more is a Buy, 45 to 62 a Hold, and under 45 a Sell. The view is 12 months.</p>${asofBlock()}
+ <div class="counts">${['Buy','Hold','Sell'].map(k=>`<div class="count ${k}"><b>${c[k]}</b><span>${k}</span></div>`).join('')}</div>
+ <div class="dist">${Object.keys(MKT).map(m=>distRow(MKT[m].name,D.filter(s=>s.market===m))).join('')}</div></div>
+ <div class="slab"><div class="wrap">
+  <div><h3>Highest scores</h3><p>${top.slice(0,5).map(s=>`${esc(s.name)} ${esc(num(s.score.total,0))}`).join(', ')}</p></div>
+  <div><h3>Sells</h3><p>${top.filter(s=>s.score.call==='Sell').map(s=>`${esc(s.name)} ${esc(num(s.score.total,0))}`).join(', ')}</p></div>
+  <div><h3>Closest to changing</h3><p>${top.filter(s=>Math.abs(s.score.total-62)<1.5||Math.abs(s.score.total-45)<2.5).map(s=>`${esc(s.name)} ${esc(num(s.score.total,1))} (${esc(s.score.call)})`).join(', ')}</p></div>
+ </div></div>
+ <section class="wrap"><h2>Key highlights</h2><p class="sub">Written from the Dec 22 research. The counts, scores and table above and below update when the figures are rechecked.</p><div class="hl">${Object.keys(MKT).map(m=>{const L=top.filter(s=>s.market===m);return `<article><h3><a href="#${MKT[m].id}">${esc(MKT[m].name)}</a></h3><div class="picks">${chips(L)}</div><ul>${HL[m].map(t=>`<li>${esc(t)}</li>`).join('')}</ul></article>`}).join('')}</div></section>
+ <section class="wrap" id="all"><div class="sh"><h2>All 45 calls</h2><p class="sub">Sorted by score. Tap a company for its full analysis. "To avg target" compares the price with the average analyst price target.</p></div>
+ <div class="filters" role="group" aria-label="Filter">${[['mkt','all','All markets'],['mkt','US','US'],['mkt','TSX','Canada'],['mkt','NSE','India'],['call','all','All calls'],['call','Buy','Buy'],['call','Hold','Hold'],['call','Sell','Sell']].map(([k,v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${view[k]===v}">${l}</button>`).join('')}</div>
+ <div id="tbl">${table(top.filter(f))}</div></section>`;
+}
+const f=s=>(view.mkt==='all'||s.market===view.mkt)&&(view.call==='all'||s.score.call===view.call);
+function market(m){const L=D.filter(s=>s.market===m).sort((a,b)=>b.score.total-a.score.total);const c=counts(L);
+ return `<div class="wrap hero"><h1>${esc(MKT[m].name)}: ${c.Buy} Buy, ${c.Hold} Hold, ${c.Sell} Sell</h1><p class="lede">${esc(MKT[m].long)}, ranked by score.</p></div>
+ <section class="wrap"><ul class="pts">${HL[m].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${table(L)}</section>`}
+const PIL=[['V','Valuation','25%','Forward P/E (trailing if no forecast), and PEG where it exists'],['G','Growth','20%','Recent revenue growth, expected earnings growth and expected revenue growth'],['Q','Quality','20%','Return on capital, operating margin and balance sheet'],['M','Technical trend','20%','Price against 50- and 200-day averages, RSI and 1-year change'],['S','Sentiment','15%','Room to the average analyst target, adjusted for the latest results and news']];
+function stock(s){
+ const sc=s.score,cur=s.currency,tcur=s.tech_basis==='US listing USD'?'USD':cur;
+ const lq=s.latest_quarter||{};const lqu=safeUrl(lq.url);
+ const why=PIL.map(p=>[p[1],sc[p[0]]]).sort((a,b)=>b[1]-a[1]);
+ const strong=why.filter(w=>w[1]>=65).map(w=>w[0].toLowerCase()),weak=why.filter(w=>w[1]<40).map(w=>w[0].toLowerCase());
+ const summ=`${s.name} scores ${num(sc.total,1)} out of 100, a ${sc.call}.`+(strong.length?` Strong on ${strong.join(', ')}.`:'')+(weak.length?` Weak on ${weak.join(', ')}.`:'');
+ const p=s.tech_price,lo=s.low_52w,hi=s.high_52w,pr=s.price;
+ const rng=lo&&hi&&pr&&hi>lo?`<div class="range"><span class="sub">52-week range (${esc(cur)})</span><div class="rt"><i style="left:calc(${Math.max(0,Math.min(100,(pr-lo)/(hi-lo)*100))}% - 2px)"></i></div><div class="rl"><span>${esc(money(lo,cur))}</span><span>${esc(money(hi,cur))}</span></div></div>`:'';
+ const rel=(m)=>p&&m?pct((p/m-1)*100):null;
+ return `<div class="wrap"><div class="crumb"><a href="#">Summary</a> / <a href="#${MKT[s.market].id}">${esc(MKT[s.market].name)}</a></div>
+ <div class="shead"><div><h1>${esc(s.name)}</h1><div class="tk">${esc(s.ticker)} · ${esc(MKT[s.market].name)} · ${esc(money(s.price,cur))} ${esc(cur)} <small>(${esc(s.price_asof)})</small></div><p class="lede">${esc(summ)}</p></div>
+ <div class="verdict ${esc(sc.call)}"><b>${esc(sc.call)}</b><span>Score ${esc(num(sc.total,1))} / 100</span>${sc.conf<3?`<div class="sub" style="color:inherit">Lower confidence: some inputs were missing.</div>`:''}</div></div>${stockAsof(s)}
+ <section><h2 style="font-size:20px">How the score breaks down</h2><div class="pillars">${PIL.map(q=>`<div><span>${q[1]} <small style="color:var(--mut)">${q[2]}</small></span><span class="track"><b style="width:${sc[q[0]]}%"></b></span><em>${sc[q[0]]}</em><small>${esc(q[3])}${q[0]==='S'&&sc.event?` · results and news ${sc.event>0?'+':''}${sc.event}`:''}${q[0]==='S'&&s.event_note?' · '+esc(s.event_note):''}</small></div>`).join('')}</div></section>
+ ${histSection(s)}
+ <div class="grid2">
+  <section class="box"><h2>Reasons for the call</h2><ul class="pts">${(s.positives||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
+  <section class="box"><h2>Risks</h2><ul class="pts">${(s.risks||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></section>
+ </div>
+ <section class="box"><h2>Fundamentals</h2><div class="kv">
+  ${kv('Market cap',s.mcap)}${kv('P/E (trailing)',x(s.pe_ttm))}${kv('Forward P/E',x(s.fwd_pe))}${kv('PEG',num(s.peg,2))}${kv('EV/EBITDA',x(s.ev_ebitda))}${kv('Price/sales',x(s.ps))}${kv('Price/book',x(s.pb))}${kv('Price/free cash flow',x(s.p_fcf))}
+  ${kv('Revenue growth',pct(s.rev_growth_yoy_pct))}${kv('EPS growth (recent)',pct(s.eps_growth_yoy_pct))}${kv('Expected revenue growth',pct(s.fwd_rev_growth_pct))}${kv('Expected EPS growth',pct(s.fwd_eps_growth_pct))}
+  ${kv('Gross margin',pc(s.gross_margin_pct))}${kv('Operating margin',pc(s.op_margin_pct))}${kv('Net margin',pc(s.net_margin_pct))}${kv('Free cash flow margin',pc(s.fcf_margin_pct))}
+  ${kv('Return on equity',pc(s.roe_pct))}${kv('Return on capital',pc(s.roic_pct))}${kv('Debt/equity',num(s.debt_equity,2))}${kv('Net cash or debt',s.net_cash_or_debt)}${kv('Dividend yield',pc(s.div_yield_pct,2))}${kv('Beta',num(s.beta,2))}
+ </div><p class="sub">${esc(s.rev_growth_basis?'Revenue growth basis: '+s.rev_growth_basis+'.':'')}</p></section>
+ <div class="grid2">
+  <section class="box"><h2>Technicals</h2><div class="kv">${kv('Price used ('+tcur+')',money(p,tcur))}${kv('50-day average',money(s.ma50,tcur))}${kv('vs 50-day',rel(s.ma50))}${kv('200-day average',money(s.ma200,tcur))}${kv('vs 200-day',rel(s.ma200))}${kv('RSI (14-day)',num(s.rsi14,1))}${kv('1-year change',pct(s.chg_52w_pct))}</div>
+  <p class="sub">Technicals as of ${esc(s.tech_asof)}${s.tech_basis==='US listing USD'?'. Taken from the US listing in USD, because no current TSX figures were found; the trend is the same company on another exchange':''}.</p>${rng}</section>
+  <section class="box"><h2>Analysts</h2><div class="kv">${kv('Consensus',s.analyst_rating)}${kv('Average target',s.analyst_target==null?null:money(s.analyst_target,s.target_ccy||cur))}${kv('To target',pct(sc.upside))}${kv('Analysts',s.analyst_count)}</div>
+  ${lq.summary?`<div class="q" style="margin-top:14px"><b>Latest results: ${esc(lq.period)}, reported ${esc(lq.reported)}</b>${esc(lq.summary)}${lqu?` <a href="${esc(lqu)}">Source</a>`:''}</div>`:''}</section>
+ </div>
+ <section class="box"><h2>Recent news</h2><ul class="news">${(s.news||[]).map(n=>{const u=safeUrl(n.url);return `<li>${u?`<a href="${esc(u)}">${esc(n.title)}</a>`:esc(n.title)}<small>${esc([n.source,n.date].filter(Boolean).join(' · '))}</small></li>`}).join('')||'<li>No news found.</li>'}</ul></section>
+ <section class="box"><h2>Sources and gaps</h2><ul class="src">${(s.sources||[]).map(r=>{const u=safeUrl(r.url);return `<li>${esc(r.what)}: ${u?`<a href="${esc(u)}">${esc(u.replace(/^https:\/\//,'').slice(0,70))}</a>`:''} <span>(${esc(r.asof)})</span></li>`}).join('')}${safeUrl(s.tech_url)?`<li>technicals: <a href="${esc(s.tech_url)}">${esc(s.tech_url.replace(/^https:\/\//,'').slice(0,70))}</a> (${esc(s.tech_asof)})</li>`:''}</ul>
+ ${s.missing&&s.missing.length?`<p class="miss"><b>Not found:</b> ${esc(s.missing.join('; '))}.</p>`:''}${s.stats_asof?`<p class="miss"><b>Dates:</b> ${esc(s.stats_asof)}.</p>`:''}${s.notes?`<p class="miss"><b>Notes:</b> ${esc(s.notes)}</p>`:''}</section></div>`}
+function method(){return `<div class="wrap hero method"><h1>How the calls are made</h1><p class="lede">Every stock goes through the same five scores, each 0 to 100, combined with fixed weights. The rules are set out below so you can see why two stocks got different calls.</p>
+<section><table><thead><tr><th>Part</th><th>Weight</th><th>What it measures</th></tr></thead><tbody>${PIL.map(p=>`<tr><td><b>${p[1]}</b></td><td>${p[2]}</td><td>${esc(p[3])}</td></tr>`).join('')}</tbody></table></section>
+<section><h2>Rules</h2><ol>
+<li><b>Valuation.</b> Forward P/E maps to a score: 8x scores 100, 12x 90, 20x 70, 35x 40, 60x 15, 100x 5. Where PEG exists (not for banks) it scores 0.5 as 100, 1 as 85, 2 as 55, 3 as 30, 5 as 10, and the two are averaged. With no earnings, price/sales is used, capped at 20 for loss-makers.</li>
+<li><b>Growth.</b> The average of recent revenue growth, expected earnings growth (recent earnings growth if no forecast) and expected revenue growth, each mapped so 0% scores about 25 and 25% to 40% scores about 80 to 92.</li>
+<li><b>Quality.</b> Return on invested capital (return on equity for banks or where ROIC is missing) and operating margin (not for banks). Net cash adds 8; debt above 1.5x equity takes off 10; a net loss takes off 20.</li>
+<li><b>Technical trend.</b> Starts at 50. Price above the 200-day average adds 15 (below takes 15 off), above the 50-day adds 10, the 50-day above the 200-day adds 10. RSI above 70 (overbought) takes off 10, below 30 takes off 5. A 1-year change above +20% adds 5; below −15% takes off 5.</li>
+<li><b>Sentiment.</b> Room to the average analyst target: −15% scores 10, 0% 35, 10% 55, 25% 80, 40% 95. Then a judged adjustment of −10 to +10 for the latest quarter and news (beat or miss, guidance, big contracts, lawsuits, share lock-up expiries), doubled. This is the only judgement call in the score, and each stock page shows it.</li>
+<li><b>Call.</b> Weighted total of 62 or more is a Buy, 45 to just under 62 a Hold, under 45 a Sell. Missing inputs count as neutral (50) and the page flags lower confidence.</li>
+<li><b>Refresh and history.</b> Refresh asks Claude, with web search, for the latest figures on each stock, then the same rules rescore it and the day\u2019s scores are saved. Growth, margins and returns only change when new results come out; prices, averages, targets and valuation ratios change daily. Each stock keeps a small fixed adjustment set on Dec 22, so a stock whose figures haven\u2019t changed keeps exactly its Dec 22 score. Reasons, risks and highlights are from the Dec 22 research and don\u2019t rewrite themselves.</li>
+<li><b>Horizon.</b> The calls are a 12-month view. Quality and growth carry 40% of the weight, so the score leans toward businesses worth holding for longer than that.</li></ol></section>
+<section><h2>Data and its limits</h2><ol>
+<li>Most fundamentals come from stockanalysis.com. Indian prices, P/E and quarterly results come mainly from Screener.in, and Indian technicals from Trendlyne. Canadian prices come from TradingView TSX quotes, and Canadian technicals from TipRanks or SwingTradeBot. Latest results and news come from company releases and news sites, linked on each page.</li>
+<li>Several sources served saved copies of their pages, so dates differ. US figures are at the Dec 18, 2026 close. Canadian prices are Dec 22 quotes, but some Canadian ratios and analyst targets are from October or November. Some Indian ratios and estimates are from October to December; where a ratio was rescaled to the current price, the page says so.</li>
+<li>For eight Canadian stocks, technicals come from the US listing in USD because no current TSX figures were found.</li>
+<li>Forward estimates use each source's own fiscal year, which differs by company. Banks have no gross margin, EV/EBITDA or free cash flow figures that compare with other companies, so those parts are skipped for them.</li>
+<li>Scores are mechanical. They don't capture everything: for example Micron's very low P/E reflects peak-cycle earnings, and Anthropic's net loss is mostly a non-cash charge.</li></ol></section></div>`}
+/* ---------- refresh, history and charts ---------- */
+const key=t=>t.replace(/[^A-Za-z0-9_-]/g,'_');
+const today=()=>new Date().toLocaleDateString('en-CA');
+const fmtDay=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})};
+const fmtShort=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+const fmtWhen=iso=>{const t=new Date(iso);return isNaN(t)?'':t.toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})};
+const ENTRY=['price','tech_price','ma50','ma200','rsi14','chg_52w_pct','fwd_pe','pe_ttm','peg','ps','rev_growth_yoy_pct','eps_growth_yoy_pct','fwd_eps_growth_pct','fwd_rev_growth_pct','roic_pct','roe_pct','op_margin_pct','net_margin_pct','net_cash','debt_equity','analyst_target','event'];
+const NUMF=Scoring.INPUTS.filter(k=>!['price_asof','analyst_rating','event_note','net_cash'].includes(k));
+const SER=[['T','Total score','var(--ink)',3],['V','Valuation','var(--s1)',2],['G','Growth','var(--s2)',2],['Q','Quality','var(--s3)',2],['M','Technical trend','var(--s4)',2],['S','Sentiment','var(--s5)',2]];
+let BASE={},HFILE={},HDB={},db=null,sample=null,live=false,busy=null,ro=null,seriesOn={T:true,V:true,G:true,Q:true,M:true,S:true};
+const H=()=>{const o={};for(const d of new Set([...Object.keys(HFILE),...Object.keys(HDB)]))o[d]={...(HFILE[d]||{}),...(HDB[d]||{})};return o};
+function entryOf(s){const e={};for(const f of ENTRY)if(s[f]!=null)e[f]=s[f];const c=s.score;e.sc={V:c.V,G:c.G,Q:c.Q,M:c.M,S:c.S,T:c.total,c:c.call,u:c.upside};e.asof=s.price_asof||'';return e}
+function entryScore(s,e){if(e.sc)return e.sc;const c=Scoring.score({...BASE[s.ticker],...e,ticker:s.ticker},s.calib);return {V:c.V,G:c.G,Q:c.Q,M:c.M,S:c.S,T:c.total,c:c.call,u:c.upside}}
+function stockHistory(s){const h=H(),k=key(s.ticker);return Object.keys(h).sort().filter(d=>h[d][k]).map(d=>({date:d,e:h[d][k],...entryScore(s,h[d][k])}))}
+function lastDay(){const d=Object.keys(H()).sort();return d[d.length-1]||null}
+function asofBlock(){
+ const days=Object.keys(H()).length,ld=lastDay(),t=today();
+ const lr=D.map(s=>s.refreshed_at).filter(Boolean).sort().pop();
+ let msg=`<div class="asof"><span>${lr?`Last refresh ${esc(fmtWhen(lr))}`:'Scores from the Dec 22 research'}</span><span>${days} ${days===1?'day':'days'} of score history${ld?`, latest ${esc(fmtDay(ld))}`:''}</span><a href="#history">See the history</a></div>`;
+ if(live&&sample&&ld!==t)msg+=`<p class="note">Today's scores aren't recorded yet. <b>Refresh all</b> rechecks the 45 stocks and saves today's scores to the history.</p>`;
+ const RA=D.reduce((m,x)=>x.research_asof&&x.research_asof>m?x.research_asof:m,'');
+ if(!live&&RA)msg+=`<p class="note">Claude rechecks every figure for all 45 stocks once a day, including the Indian stocks, growth, margins, analyst targets and the news adjustment. Last research run ${esc(fmtDay(RA))}.${SRV&&SRV.updated?` US and Canadian prices, averages and RSI also update each evening around 6 PM ET from free market data; last update ${esc(fmtWhen(SRV.updated))}.`:''}</p>`;
+ else if(!live&&SRV&&SRV.updated)msg+=`<p class="note">This copy updates itself each evening around 6 PM ET from free market data for the US and Canadian stocks: prices, moving averages and RSI, with valuation and room to the analyst target moving with the price. Growth, quality, analyst targets and the news adjustment stay as of the last full research. Indian stocks stay as of the last full research, since no free service carries them. Last update ${esc(fmtWhen(SRV.updated))}.</p>`;
+ else if(!live)msg+=`<p class="note">This copy shows the saved history and can't recheck figures by itself. The scores update when a newer copy is published.</p>`;
+ else if(!sample)msg+=`<p class="note">Refreshing asks Claude to look up the latest figures, and that isn't available in this view. The saved history still shows.</p>`;
+ return msg}
+function stockAsof(s){
+ return `<div class="asof"><span>Price as of ${esc(s.price_asof||'unknown')}</span>${s.refreshed_at?`<span>Last refreshed ${esc(fmtWhen(s.refreshed_at))}</span>`:''}${live&&sample?`<button class="btn ghost" data-refresh="${esc(s.ticker)}">Refresh this stock</button>`:''}</div>`}
+function histSection(s){
+ const rows=stockHistory(s);
+ const legend=SER.map(([k,l,c])=>`<button data-ser="${k}" aria-pressed="${seriesOn[k]}"><i style="background:${c}"></i>${esc(l)}</button>`).join('');
+ const tr=rows.slice().reverse().map(r=>{const e=r.e;const pe=e.fwd_pe!=null?x(e.fwd_pe):e.pe_ttm!=null?x(e.pe_ttm)+' tr.':'–';
+  return `<tr><td>${esc(fmtDay(r.date))}</td><td>${badge(r.c)}</td><td class="n"><b>${esc(num(r.T,1))}</b></td><td class="n">${r.V}</td><td class="n">${r.G}</td><td class="n">${r.Q}</td><td class="n">${r.M}</td><td class="n">${r.S}</td><td class="n">${esc(money(e.price,s.currency)||'–')}</td><td class="n">${esc(pe)}</td><td class="n">${r.u==null?'–':esc(pct(r.u))}</td><td class="n">${e.rsi14==null?'–':esc(num(e.rsi14,0))}</td></tr>`}).join('');
+ return `<section class="box"><h2>Score history</h2><p class="sub">${rows.length<2?`One day recorded so far (${esc(rows[0]?fmtDay(rows[0].date):'none')}). A line forms as each new day's scores are saved.`:`${rows.length} days recorded. The shaded bands mark Buy (62 and up) and Sell (under 45).`} Tap a name to show or hide its line.</p>
+ <div class="legend" role="group" aria-label="Lines shown">${legend}</div>
+ <div class="chart" id="chart" data-t="${esc(s.ticker)}"><svg id="csvg" role="img" aria-label="Score history for ${esc(s.name)}"></svg><div class="tip" id="ctip" hidden></div></div>
+ <h3 style="font-size:16px;margin:18px 0 8px">Daily metrics</h3>
+ <div class="scroll"><table class="hist"><thead><tr><th>Date</th><th>Call</th><th class="n">Score</th><th class="n">Valuation</th><th class="n">Growth</th><th class="n">Quality</th><th class="n">Trend</th><th class="n">Sentiment</th><th class="n">Price</th><th class="n">Fwd P/E</th><th class="n">To target</th><th class="n">RSI</th></tr></thead><tbody>${tr||'<tr><td colspan="12">No history yet.</td></tr>'}</tbody></table></div></section>`}
+function drawChart(){
+ const box=$('#chart');if(!box)return;const svg=$('#csvg'),tip=$('#ctip');
+ const s=D.find(z=>z.ticker===box.dataset.t);if(!s)return;
+ const rows=stockHistory(s),W=svg.clientWidth||600,Ht=280,L=34,R=14,T=10,B=28,pw=W-L-R,ph=Ht-T-B;
+ const n=rows.length,xs=i=>n<2?L+pw/2:L+pw*i/(n-1),ys=v=>T+ph*(1-v/100);
+ let g=`<rect x="${L}" y="${ys(100)}" width="${pw}" height="${ys(62)-ys(100)}" fill="var(--buyb)"/><rect x="${L}" y="${ys(45)}" width="${pw}" height="${ys(0)-ys(45)}" fill="var(--sellb)"/>`;
+ for(const v of [0,25,50,75,100])g+=`<line x1="${L}" x2="${L+pw}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--line)"/><text x="${L-6}" y="${ys(v)+4}" text-anchor="end">${v}</text>`;
+ g+=`<text x="${L+6}" y="${ys(62)-5}">Buy 62</text><text x="${L+6}" y="${ys(45)+15}">Sell 45</text>`;
+ const step=Math.max(1,Math.ceil(n/6));rows.forEach((r,i)=>{if(i%step===0||i===n-1)g+=`<text x="${xs(i)}" y="${Ht-8}" text-anchor="${n<2?'middle':i===0?'start':i===n-1?'end':'middle'}">${esc(fmtShort(r.date))}</text>`});
+ for(const [k,,c,w] of SER.slice().reverse()){if(!seriesOn[k]||!n)continue;
+  if(n>1)g+=`<path d="${rows.map((r,i)=>(i?'L':'M')+xs(i).toFixed(1)+' '+ys(r[k]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  rows.forEach((r,i)=>g+=`<circle cx="${xs(i)}" cy="${ys(r[k])}" r="${k==='T'?5:4}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`)}
+ g+=`<line id="cx" x1="0" x2="0" y1="${T}" y2="${T+ph}" stroke="var(--mut)" stroke-dasharray="3 3" visibility="hidden"/><rect id="chit" x="${L-10}" y="0" width="${pw+20}" height="${Ht}" fill="transparent"/>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${Ht}`);svg.innerHTML=g;
+ const hit=svg.querySelector('#chit'),cx=svg.querySelector('#cx');
+ const show=ev=>{if(!n)return;const rc=svg.getBoundingClientRect(),px=ev.clientX-rc.left;let i=n<2?0:Math.round((px-L)/pw*(n-1));i=Math.max(0,Math.min(n-1,i));const r=rows[i];
+  cx.setAttribute('x1',xs(i));cx.setAttribute('x2',xs(i));cx.setAttribute('visibility','visible');
+  tip.innerHTML=`<b>${esc(fmtDay(r.date))} · ${esc(r.c)}</b>`+SER.map(([k,l,c])=>`<div><span><i style="background:${c}"></i>${esc(l)}</span><b>${esc(k==='T'?num(r.T,1):r[k])}</b></div>`).join('');
+  tip.hidden=false;const tx=xs(i)+12+170>W?xs(i)-12-tip.offsetWidth:xs(i)+12;tip.style.left=Math.max(0,tx)+'px';tip.style.top='8px'};
+ hit.addEventListener('pointermove',show);hit.addEventListener('pointerdown',show);hit.addEventListener('pointerleave',()=>{tip.hidden=true;cx.setAttribute('visibility','hidden')});
+}
+function historyPage(){
+ const h=H(),dates=Object.keys(h).sort();let prev={};const out=[];
+ for(const d of dates){const state={...prev};for(const k of Object.keys(h[d])){const s=D.find(z=>key(z.ticker)===k);if(s)state[k]=entryScore(s,h[d][k]).c}
+  const c={Buy:0,Hold:0,Sell:0};Object.values(state).forEach(v=>c[v]++);
+  const ch=Object.keys(state).filter(k=>prev[k]&&prev[k]!==state[k]).map(k=>{const s=D.find(z=>key(z.ticker)===k);return `<a href="#${slug(s.ticker)}">${esc(s.ticker)}</a> ${esc(prev[k])} → ${esc(state[k])}`});
+  out.push({d,c,n:Object.keys(h[d]).length,ch});prev=state}
+ return `<div class="wrap hero"><h1>Daily history: ${dates.length} ${dates.length===1?'day':'days'} recorded</h1><p class="lede">Each day that the scores are rechecked, every stock's five scores and the figures behind them are saved. Open a stock for its own chart and daily table. A day where only some stocks were rechecked carries the rest forward.</p>${asofBlock()}</div>
+ <section class="wrap"><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th class="n">Buy</th><th class="n">Hold</th><th class="n">Sell</th><th class="n">Stocks checked</th><th>Calls that changed</th></tr></thead><tbody>${out.reverse().map(r=>`<tr><td>${esc(fmtDay(r.d))}</td><td class="n">${r.c.Buy}</td><td class="n">${r.c.Hold}</td><td class="n">${r.c.Sell}</td><td class="n">${r.n}</td><td class="chg">${r.ch.join(', ')||'None'}</td></tr>`).join('')}</tbody></table></div></section>`}
+/* applying refreshed figures */
+function clean(r,prev){
+ const o={};for(const k of NUMF){let v=r[k];if(typeof v==='string')v=Number(v.replace(/[,%x$₹]|C\$/g,''));if(typeof v==='number'&&isFinite(v))o[k]=v}
+ if(o.event!=null)o.event=Math.max(-10,Math.min(10,Math.round(o.event)));
+ if(typeof r.net_cash==='boolean')o.net_cash=r.net_cash;
+ for(const k of ['price_asof','analyst_rating','event_note'])if(typeof r[k]==='string'&&r[k].trim())o[k]=r[k].trim().slice(0,240);
+ const links=(a,f)=>Array.isArray(a)?a.slice(0,6).map(f).filter(Boolean):undefined;
+ o.news=links(r.news,n=>n&&typeof n.title==='string'?{title:n.title.slice(0,200),source:String(n.source||'').slice(0,60),date:String(n.date||'').slice(0,30),url:safeUrl(n.url)}:null);
+ o.rsources=links(r.sources,n=>n&&safeUrl(n.url)?{what:String(n.what||'source').slice(0,60),url:safeUrl(n.url)}:null);
+ if(!o.news||!o.news.length)delete o.news;if(!o.rsources||!o.rsources.length)delete o.rsources;
+ return o}
+function apply(t,doc){
+ const b=BASE[t];if(!b)return;const s=D.find(z=>z.ticker===t);
+ Object.assign(s,b,doc.fields||{});s._f=doc.fields||{};
+ if(doc.fields&&doc.fields.analyst_target!=null)s.target_ccy=null;
+ s.refreshed_at=doc.refreshed_at;
+ if(doc.fields&&doc.fields.rsources)s.sources=[...doc.fields.rsources.map(r=>({...r,asof:'refresh '+fmtWhen(doc.refreshed_at)})),...(b.sources||[])];
+ s.score=Scoring.score(s,s.calib)}
+function promptFor(list){
+ const prev=list.map(s=>{const o={ticker:s.ticker,name:s.name,exchange:s.market==='US'?'US (NYSE/Nasdaq)':s.market==='TSX'?'Toronto Stock Exchange':'NSE India',currency:s.currency};for(const k of Scoring.INPUTS)if(s[k]!=null)o[k]=s[k];return o});
+ return `You are updating equity research data. Today is ${new Date().toDateString()}. Use web search to find the most recent figures for each stock below, then reply with JSON only.
+Field rules:
+- Percentages as plain numbers (12.5 means 12.5%). Ratios as plain numbers. Money in the stock's listing currency on its home exchange.
+- price: latest close or last trade; price_asof: its date, like "Dec 23, 2026 close".
+- tech_price, ma50, ma200: price and its 50- and 200-day simple moving averages, all in the listing currency. rsi14: 14-day RSI. chg_52w_pct: 1-year price change. high_52w, low_52w.
+- analyst_target: average 12-month analyst price target in the listing currency; analyst_count; analyst_rating like "Buy".
+- fwd_pe (next fiscal year), pe_ttm, peg, ps.
+- rev_growth_yoy_pct (trailing 12 months vs the year before), eps_growth_yoy_pct, fwd_eps_growth_pct and fwd_rev_growth_pct (consensus for the next fiscal year).
+- roic_pct, roe_pct, op_margin_pct, net_margin_pct, debt_equity, div_yield_pct, net_cash (true if cash exceeds debt).
+- event: whole number from -10 to 10 judging the latest quarterly results and news of the last 30 days (beat or miss, guidance, big contracts, legal trouble, share lock-up expiries); 0 if nothing notable. event_note: one sentence on why.
+- news: up to 3 recent headlines {title, source, date, url}. sources: the pages you used {what, url}.
+Valuation ratios move with the price, so update them. Growth, margins and returns only change after new results: if you find nothing newer, return the previous value. Use null only where you can't find a figure at all. Never guess.
+Previous values:
+${JSON.stringify(prev)}
+Reply with JSON only, in this shape: {"stocks":[{"ticker":"...","price":0, ...every field above...}]}`}
+function panel(msg){const p=$('#rfp');if(!busy&&!msg){p.hidden=true;return}p.hidden=false;
+ $('#rft').textContent=msg||`Rechecking figures: ${busy.done} of ${busy.n} stocks done${busy.failed.length?`, ${busy.failed.length} couldn't be updated`:''}. This takes a few minutes and uses your Claude usage.`;
+ $('#rfb').style.width=(busy?busy.done/busy.n*100:100)+'%';$('#rfstop').hidden=!busy}
+let dq=Promise.resolve();
+function saveDay(date,k,entry){dq=dq.then(async()=>{const ref=db.doc('days/'+date),now=new Date().toISOString();
+ try{await ref.update({updated:now,stocks:{[k]:entry}})}catch(e){if(e&&e.code==='invalid_argument')await ref.set({date,updated:now,stocks:{[k]:entry}});else throw e}}).catch(e=>console.warn('history save failed',e));return dq}
+async function saveStock(s,fields){
+ fields={...(s._f||{}),...fields};
+ const now=new Date().toISOString(),doc={ticker:s.ticker,refreshed_at:now,fields};
+ apply(s.ticker,doc);
+ await db.doc('latest/'+key(s.ticker)).set(doc);
+ await saveDay(today(),key(s.ticker),entryOf(s))}
+async function refresh(list){
+ if(busy||!sample||!db)return;
+ try{const lim=await sample.limits();if(lim&&lim.webSearch===false){panel('Refreshing needs web search, which isn\u2019t available here, so the figures can\u2019t be rechecked.');setTimeout(()=>panel(),8000);return}}catch(e){}
+ busy={ctl:new AbortController(),done:0,n:list.length,failed:[]};panel();render(true);
+ const batches=[];for(let i=0;i<list.length;i+=3)batches.push(list.slice(i,i+3));
+ let i=0,stop=null;
+ const worker=async()=>{while(i<batches.length&&!busy.ctl.signal.aborted&&!stop){const b=batches[i++];
+  try{const res=await sample.json(promptFor(b),{webSearch:true,signal:busy.ctl.signal});
+   const arr=Array.isArray(res)?res:res&&Array.isArray(res.stocks)?res.stocks:[];
+   for(const s of b){const r=arr.find(z=>z&&String(z.ticker||'').toUpperCase()===s.ticker.toUpperCase());
+    const f=r?clean(r,s):null;if(!f||f.price==null){busy.failed.push(s.ticker);continue}
+    try{await saveStock(s,f)}catch(e){busy.failed.push(s.ticker)}}}
+  catch(e){if(busy.ctl.signal.aborted)break;b.forEach(s=>busy.failed.push(s.ticker));
+   if(e&&e.code==='not_granted')stop='Claude wasn\u2019t allowed to run from this page, so nothing was rechecked.';
+   else if(e&&e.code==='rate_limited'){stop='Claude\u2019s usage limit was reached. The stocks done so far are saved; try the rest later.'}}
+  busy.done=Math.min(busy.n,busy.done+b.length);panel();render(true)}};
+ await Promise.all([worker(),worker()]);
+ const f=busy.failed,stopped=busy.ctl.signal.aborted;busy=null;render(true);
+ panel(stop||(stopped?'Stopped. The stocks finished before you stopped are saved.':`Done. ${list.length-f.length} of ${list.length} stocks rechecked and saved to today's history.${f.length?` Not updated: ${f.join(', ')}.`:''}`));
+ setTimeout(()=>{if(!busy)panel()},12000)}
+function render(keep){
+ const h=location.hash.slice(1);let html,cur='';const y=scrollY;
+ if(!h||h==='all'){html=home()}
+ else if(h==='method'){html=method();cur='method'}
+ else if(h==='history'){html=historyPage();cur='history'}
+ else{const m=Object.keys(MKT).find(k=>MKT[k].id===h);
+  if(m){html=market(m);cur=h}else{const s=D.find(s=>slug(s.ticker)===h);html=s?stock(s):home();}}
+ $('#main').innerHTML=html;
+ document.querySelectorAll('header.top nav a').forEach(a=>{a.toggleAttribute('aria-current',a.getAttribute('href').slice(1)===cur&&(cur||!h))});
+ if(keep)scrollTo(0,y);else if(h&&h!=='all')scrollTo(0,0);
+ const st=h.startsWith('s-')?D.find(s=>slug(s.ticker)===h):null;
+ document.title=(st?st.name+' · ':'')+'Buy, hold or sell: 45 stocks';
+ const rb=$('#rfall');rb.hidden=!(live&&sample);rb.disabled=!!busy;
+ document.querySelectorAll('[data-refresh]').forEach(b=>b.disabled=!!busy);
+ if(ro){ro.disconnect();ro=null}
+ const svg=$('#csvg');if(svg){ro=new ResizeObserver(drawChart);ro.observe(svg)}
+}
+$('#main').addEventListener('click',e=>{const b=e.target.closest('.filters button');if(!b)return;view[b.dataset.k]=b.dataset.v;
+ document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',view[x.dataset.k]===x.dataset.v));
+ $('#tbl').innerHTML=table(D.slice().sort((a,b)=>b.score.total-a.score.total).filter(f))});
+addEventListener('hashchange',()=>render());
+$('#main').addEventListener('click',e=>{
+ const r=e.target.closest('[data-refresh]');if(r){const s=D.find(z=>z.ticker===r.dataset.refresh);if(s)refresh([s]);return}
+ const sb=e.target.closest('[data-ser]');if(sb){const k=sb.dataset.ser;seriesOn[k]=!seriesOn[k];sb.setAttribute('aria-pressed',seriesOn[k]);drawChart()}});
+$('#rfall').addEventListener('click',()=>refresh(D.slice()));
+$('#rfstop').addEventListener('click',()=>{if(busy)busy.ctl.abort()});
+const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+Promise.all([getJ('data.json'),getJ('history.json').catch(()=>({days:[]}))]).then(([j,hj])=>{
+ D=j;for(const s of D)BASE[s.ticker]=JSON.parse(JSON.stringify(s));
+ for(const d of hj.days||[])HFILE[d.date]=d.stocks||{};
+ render();connect()}).catch(()=>{$('#main').innerHTML='<div class="wrap hero"><h1>The research data didn\u2019t load</h1><p class="lede">Reload the page to try again.</p></div>'});
+let SRV=null;
+async function serverData(){
+ try{const r=await fetch('/api/state');if(!r.ok)return;const j=await r.json();if(!j||typeof j!=='object')return;
+  SRV={updated:typeof j.updated==='string'?j.updated:null};
+  for(const [t,doc] of Object.entries(j.latest||{}))if(doc&&BASE[t]&&doc.fields&&typeof doc.fields==='object')apply(t,doc);
+  const o={};for(const [d,v] of Object.entries(j.days||{}))if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&v&&typeof v==='object')o[d]=v;HDB=o;
+  render(true)}catch(e){}
+}
+async function connect(){
+ const use=window.claude&&window.claude.use;if(!use){serverData();return}
+ const [d,smp]=await Promise.all([use('db').catch(()=>null),use('sample').catch(()=>null)]);
+ if(!d)return;db=d;sample=smp;live=true;render(true);
+ let lt=null,ht=null;
+ db.collection('latest').onSnapshot(sn=>{for(const doc of sn.docs){const v=doc.data();if(v&&v.ticker)apply(v.ticker,v)}if(!busy)render(true)},e=>console.warn(e));
+ db.collection('days').onSnapshot(sn=>{const o={};for(const doc of sn.docs){const v=doc.data();if(v&&v.date)o[v.date]=v.stocks||{}}HDB=o;if(!busy)render(true)},e=>console.warn(e));
+}
+}
+</script>
+</body>
+</html>
